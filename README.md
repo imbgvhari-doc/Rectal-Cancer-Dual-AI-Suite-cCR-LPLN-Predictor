@@ -1,5 +1,7 @@
 🎯 Rectal Cancer Dual AI Suite: cCR & LPLN Predictor
 
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](https://polyformproject.org/licenses/noncommercial/1.0.0)
+
 Overview
 
 This repository contains a dual-model Machine Learning pipeline and Clinical Decision Support Application designed to predict two critical outcomes following neoadjuvant chemoradiotherapy (nCRT) in locally advanced rectal cancer:
@@ -66,3 +68,9 @@ Academic Citation
 If utilizing this framework or discussing the feature-pruning biological insights for clinical research, please cite:
 
 Harishankar BGV, et al. Machine Learning-Driven Prediction of Complete Clinical Response and Lateral Pelvic Lymph Node Sterilization in Rectal Cancer: Augmenting Organ Preservation.
+
+License
+
+This project is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE). You may use, modify and share it for research, teaching, personal study and other noncommercial purposes. Commercial use, including use in a paid product or service, needs a separate licence from the author.
+
+Versions of this repository published before this change (up to and including commit f0852df) were released under the MIT License, and copies obtained under those versions remain under MIT.
