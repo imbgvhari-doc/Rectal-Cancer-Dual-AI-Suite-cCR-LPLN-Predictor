@@ -10,17 +10,24 @@ warnings.filterwarnings('ignore')
 
 print("Starting Unified Oncology AI Training Pipeline...")
 
-# Load the REAL V5 Institutional Dataset
-try:
-    df = pd.read_excel("Anonimysed Rectal Cancer Data v5.xlsx")
-    print(f"Successfully loaded institutional Excel dataset with {len(df)} records.\n")
-except FileNotFoundError:
+# Load the REAL V5 Institutional Dataset, or a file given on the command line, e.g.
+#   python3 train_models_unified.py dummy_dataset.csv
+import sys
+if len(sys.argv) > 1:
+    data_path = sys.argv[1]
+    df = pd.read_excel(data_path) if data_path.lower().endswith(('.xlsx', '.xls')) else pd.read_csv(data_path)
+    print(f"Loaded {len(df)} records from {data_path}\n")
+else:
     try:
-        df = pd.read_csv("Anonimysed Rectal Cancer Data v5.xlsx - Sheet3 (2).csv")
-        print(f"Successfully loaded institutional CSV dataset with {len(df)} records.\n")
+        df = pd.read_excel("Anonimysed Rectal Cancer Data v5.xlsx")
+        print(f"Successfully loaded institutional Excel dataset with {len(df)} records.\n")
     except FileNotFoundError:
-        print("Error: The V5 dataset (Excel or CSV) was not found in this folder. Please ensure it is in the Rectal_Cancer_AI folder.")
-        exit()
+        try:
+            df = pd.read_csv("Anonimysed Rectal Cancer Data v5.xlsx - Sheet3 (2).csv")
+            print(f"Successfully loaded institutional CSV dataset with {len(df)} records.\n")
+        except FileNotFoundError:
+            print("Error: The V5 dataset (Excel or CSV) was not found in this folder. Please ensure it is in the Rectal_Cancer_AI folder.")
+            exit()
 
 # ====================================================
 # MODEL 1: Complete Clinical Response (cCR) Predictor

@@ -38,7 +38,9 @@ app.py: Streamlit-based web application for real-time Clinical Decision Support 
 
 requirements.txt: Python library dependencies.
 
-dummy_dataset.csv: Synthesized mock data for testing.
+validate_models.py: Internal validation (repeated cross-validation and bootstrap) of both models, with a logistic regression comparison.
+
+dummy_dataset.csv: Synthesized mock data for testing. It contains no real patient data.
 
 Installation & Usage
 
@@ -61,6 +63,20 @@ python3 train_models_unified.py
 Launch the Clinical Support Web App:
 
 streamlit run app.py
+
+To try the pipeline without the institutional data, pass the synthetic file:
+
+python3 train_models_unified.py dummy_dataset.csv
+
+
+Internal Validation
+
+validate_models.py measures how well the models are likely to perform on new patients, using only data on your own computer:
+
+python3 validate_models.py              # institutional data file
+python3 validate_models.py dummy_dataset.csv
+
+For each outcome it compares the XGBoost model as trained with a logistic regression on the same inputs, and reports apparent, bootstrap optimism-corrected and repeated 5-fold cross-validated AUC, calibration slope and intercept, Brier score, sensitivity, specificity, PPV and NPV at the app's cut-offs, and decision-curve net benefit. Imputation is fitted inside each training fold. Results are saved to validation_output/ (summary statistics only, ignored by git). The figures from dummy_dataset.csv are meaningless and are only a check that the script runs.
 
 
 Academic Citation

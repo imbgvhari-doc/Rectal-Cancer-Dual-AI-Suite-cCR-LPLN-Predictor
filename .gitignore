@@ -1,0 +1,16 @@
+# Real patient data must never be committed
+*.xlsx
+*.xls
+Anonimysed*
+*PHI*
+data/
+
+# Trained models and local outputs
+*.pkl
+validation_output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
